@@ -45,19 +45,22 @@ Para rodar a aplicação usando Docker, utilize o comando:
 docker-compose up --build -d
 ```
 
-A aplicação estará disponível em `http://localhost:8515`.
+A aplicação estará disponível em `http://localhost:8515/` e `http://localhost:8515/qrcode/`.
 
 ## 📋 Dependências
 
 - **streamlit**: Framework para criar aplicações web em Python
 - **qrcode**: Biblioteca para gerar QR codes
+- **nginx**: Servidor web para proxy reverso
 
 ## 📁 Estrutura do Projeto
 
 ```
 .
 ├── app.py              # Aplicação principal do Streamlit
-├── main.py             # Arquivo auxiliar
+├── nginx.conf          # Configuração do Nginx (Proxy Reverso)
+├── Dockerfile          # Configuração da imagem do Streamlit
+├── docker-compose.yml  # Orquestração de containers (Streamlit + Nginx)
 ├── pyproject.toml      # Configuração do projeto
 ├── requirements.txt    # Dependências do projeto
 └── README.md           # Este arquivo
@@ -80,7 +83,9 @@ Você pode modificar os parâmetros do QR code no arquivo `app.py`:
 
 ## 🌐 Acesso Online
 
-Acesse a aplicação em: [https://betoschneider.com](https://betoschneider.com)
+Acesse a aplicação em:
+- [qrcode.betoschneider.com](https://qrcode.betoschneider.com)
+- [tool.betoschneider.com/qrcode](https://tool.betoschneider.com/qrcode)
 
 ## 📄 Licença
 
