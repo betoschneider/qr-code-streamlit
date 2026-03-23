@@ -12,8 +12,18 @@ def main():
 
     st.title("Gerador de QR Code com Streamlit")
 
-    # Input do usuário
-    valor = st.text_input("Insira URL ou texto", "https://google.com")
+    # Pega valor da query string para inicializar o session state, caso não exista
+    if "qr_valor" not in st.session_state:
+        st.session_state["qr_valor"] = st.query_params.get("valor", "https://google.com")
+
+    # Input do usuário com session_state gerenciando o valor (key)
+    valor = st.text_input("Insira URL ou texto", key="qr_valor")
+
+    # Atualiza a URL da aplicação com o valor atual
+    if valor:
+        st.query_params["valor"] = valor
+    elif "valor" in st.query_params:
+        del st.query_params["valor"]
 
     if valor:
         # Gerar QR Code
